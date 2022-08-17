@@ -5,7 +5,7 @@ Wukong CLI is a multi-purposes command line interface to help Mindvalley's devel
 
 * Knowledge Gaps: Learning to use a new tool can be painful. Each tool has a unique UI & UX, as well as different workflows. 
 
-* Getting Lost in the ecosystem: It’s completely normal for a company to have 20+ different DevOps tools, so knowing which tool to use and remember where to access it can be a problem. Afterall developers are having enough trouble dealing with their day to day tasks. 
+* Getting Lost in the ecosystem: It’s completely normal for a company to have 20+ different DevOps tools, so knowing which tool to use and remember where to access it can be a problem. After all developers are having enough trouble dealing with their day to day tasks. 
 
 ## Getting started. 
 For installation on various platforms, you can follow the detailed instructions in the [[Installation|Installation]] page. For quickly install it with Homebrew, run the following command. 
