@@ -1,4 +1,4 @@
-# pipeline
+# general
 
 ## init 
 
@@ -27,6 +27,62 @@ wukong login
 **DESCRIPTION**
 
 Command to force re-login to Okta. Normally the `wukong init` already includes the login process, however there are certain cases that user will need to re-login, or using a different credentials. 
+
+# config
+
+## list
+
+**NAME**
+
+wukong config list - List the current configuration object. 
+
+**SYNOPSIS**
+
+wukong config list
+
+**DESCRIPTION**
+
+List the configurations of the CLI.
+
+## get
+
+**NAME**
+
+wukong config get - Get a specific config value. 
+
+**SYNOPSIS**
+
+wukong config get NAME
+
+**DESCRIPTION**
+
+Get a specific config value. The name of the config key can take from a suggested list. For example if you want to set the output log director, just run wukong config get log then the CLI will show you the suggestion about which config key to use. 
+
+```
+$ wukong config get log
+error: "log" isn't a valid value for '<CONFIG_NAME>'
+	[possible values: application, collect-telemetry, enable-log, log-dir]
+
+	Did you mean "log-dir"?
+
+For more information try --help
+```
+
+## set
+
+**NAME**
+
+wukong config set - Set a specific config value
+
+**SYNOPSIS**
+
+wukong config set NAME VALUE
+
+**DESCRIPTION**
+
+Set a specific config value. For example if you want to change the default application, run `wukong config set application foo`, the CLI will change the default application to `foo`.
+
+# pipeline
 
 ## list
 
