@@ -7,7 +7,7 @@ The Wukong CLI supports the following platform:
 
 There are 2 (two) methods to install the Wukong CLI. 
 
-## Using Homebrew. 
+## (Highly Recommended) Using Homebrew. 
 
 If you are using Homebrew (on either MacOS or Linux), you can install the Wukong CLI using the following commands. 
 
