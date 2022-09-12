@@ -10,7 +10,8 @@ Wukong CLI is a multi-purposes command line interface to help Mindvalley's devel
 ## Getting started. 
 For installation on various platforms, you can follow the detailed instructions in the [[Installation|Installation]] page. For quickly install it with Homebrew, run the following command. 
 ```bash
-brew install wukong-cli
+brew tap mindvalley/wukong
+brew install wukong
 ```
 After installing the CLI, run this following command for first-time initialization  
 ```bash
