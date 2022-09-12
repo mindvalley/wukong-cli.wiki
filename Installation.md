@@ -9,7 +9,7 @@ There are 2 (two) methods to install the Wukong CLI.
 
 ## (Highly Recommended) Using Homebrew. 
 
-NOTE: If you don't know what is Homebrew, please visit this website before continue further ! 👉 https://brew.sh/
+**NOTE:** If you don't know what is Homebrew, please visit this website before continue further ! 👉 https://brew.sh/
 
 If you are using Homebrew (on either MacOS or Linux), you can install the Wukong CLI using the following commands. 
 
