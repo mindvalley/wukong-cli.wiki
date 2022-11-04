@@ -14,7 +14,7 @@ There are 2 (two) methods to install the Wukong CLI.
 If you are using Homebrew (on either MacOS or Linux), you can install the Wukong CLI using the following commands. 
 
 ```bash
-wukong tap mindvalley/wukong
+brew tap mindvalley/wukong
 brew update
 brew install wukong
 ```
