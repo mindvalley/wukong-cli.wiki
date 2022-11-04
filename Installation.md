@@ -15,6 +15,7 @@ If you are using Homebrew (on either MacOS or Linux), you can install the Wukong
 
 ```bash
 wukong tap mindvalley/wukong
+brew update
 brew install wukong
 ```
 
