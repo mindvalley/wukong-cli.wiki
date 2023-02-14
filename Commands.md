@@ -125,3 +125,66 @@ wukong pipeline ci-status
 **DESCRIPTION**
 
 Show the ci status (status of the latest build) of your current branch’s PR.This command requires your current path is inside a supported Mindvalley application. IT WILL NOT WORK otherwise. Branches (other than master/main/staging) that do not have an open PR will return an error stating that there are no builds associated with the branch. 
+
+# deployment
+
+## list
+
+NAME
+
+wukong deployment list -  List the current available deployment pipelines of an application. 
+
+SYNOPSIS
+
+wukong deployment list
+
+DESCRIPTION
+
+List the current available deployment pipelines of an application.
+
+## execute
+
+NAME
+
+wukong deployment execute -  Start the deployment pipeline. 
+
+SYNOPSIS
+
+wukong deployment execute [FLAGS….]
+
+DESCRIPTION
+
+Start the deployment pipeline with a (optional) image tag and parameters. 
+
+FLAGS
+
+```
+--namespapce          # (optional) The namespace to deploy to
+--version             # (optional) The version that the deployment will perform
+                      # against. It can only be either green or blue. 
+                      # Default is green 
+--artifact            # (optional) The build artifact that the deployment will use.
+```
+
+## rollback
+
+NAME
+
+wukong deployment rollback - rolling back the application to the previous deployment.
+
+SYNOPSIS
+
+wukong deployment rollback
+
+DESCRIPTION
+
+Rolling back the deployment to the previous deployed artifact. This command will looks for the last succeed deployment and create a new deployment execution with the build artifact from the last succeed deployment. 
+
+FLAGS
+
+```
+--namespapce          # (optional) The namespace to deploy to
+--version             # (optional) The version that the deployment will perform
+                      # against. It can only be either green or blue. 
+                      # Default is green 
+```
