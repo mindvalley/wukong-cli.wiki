@@ -82,6 +82,22 @@ wukong config set NAME VALUE
 
 Set a specific config value. For example if you want to change the default application, run `wukong config set application foo`, the CLI will change the default application to `foo`.
 
+# application
+
+## info
+
+**NAME**
+
+wukong application info -  show the application’s relevant informations.
+
+**SYNOPSIS**
+
+wukong application info
+
+**DESCRIPTION**
+
+Show the current application’s informations. The command will show the important information that can be used for day to day operation. It will help the developers to find the information quicker without asking around.  
+
 # pipeline
 
 ## list
