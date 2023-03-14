@@ -98,6 +98,43 @@ wukong application info
 
 Show the current application’s informations. The command will show the important information that can be used for day to day operation. It will help the developers to find the information quicker without asking around.  
 
+# dev
+
+## config-lint
+NAME
+
+wukong dev config-lint -  Linting the `dev.exs` and `config.exs` files and show possible warnings, as well as suggestion how to fix the violations. 
+
+SYNOPSIS
+
+wukong dev config-lint
+
+DESCRIPTION
+
+Performing linting on the development config and show the rules violations, as well as proposing the fix. 
+
+OUTPUT
+
+This command works similarly as other language linter. For the demonstration purposes we’re borrowing the output syntax from the Rust’s Clippy library. Clippy is a linter for Rust. 
+
+```bash
+/path/to/elixir/project
+$ wukong dev config-linter
+Detecting language and framework.......
+Looks like you're using Elixir language and Phoenix framework.
+Detecting possible dev.exs config....
+Found the following files:
+- config/dev.exs
+error[E0308]: using environment variable during compilation phase
+  --> config/dev.exs:16:25
+   |
+16 |         jenkins_username = System.get_env("JENKINS_USERNAME", "jenkins-user")
+   |                ---------   ^^^^- help: Use a static value instead of using environment variables
+   |                |        |
+   |                |        expected static value, found environment variable
+   |                expected due to this 
+```
+
 # pipeline
 
 ## list
