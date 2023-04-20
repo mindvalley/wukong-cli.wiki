@@ -98,16 +98,16 @@ wukong application info
 
 Show the current application’s informations. The command will show the important information that can be used for day to day operation. It will help the developers to find the information quicker without asking around.  
 
-# dev
+# dev config
 
-## config-lint
+## lint
 NAME
 
-wukong dev config-lint -  Linting the `dev.exs` and `config.exs` files and show possible warnings, as well as suggestion how to fix the violations. 
+wukong dev config int -  Linting the `dev.exs` and `config.exs` files and show possible warnings, as well as suggestion how to fix the violations. 
 
 SYNOPSIS
 
-wukong dev config-lint
+wukong dev config lint
 
 DESCRIPTION
 
@@ -119,7 +119,7 @@ This command works similarly as other language linter. For the demonstration pur
 
 ```bash
 /path/to/elixir/project
-$ wukong dev config-linter
+$ wukong dev config lint
 Detecting language and framework.......
 Looks like you're using Elixir language and Phoenix framework.
 Detecting possible dev.exs config....
@@ -133,6 +133,116 @@ error[E0308]: using environment variable during compilation phase
    |                |        |
    |                |        expected static value, found environment variable
    |                expected due to this 
+```
+
+## pull
+
+NAME
+
+wukong dev config pull - Pull the development config with secrets file from Bunker. 
+
+SYNOPSIS
+
+wukong dev config pull
+
+DESCRIPTION
+
+Checking the development config and decides whether it should synthesise the final config by pulling the secrets file from Bunker. An application may or may not need to pull the secrets file from Bunker but if it does, this command will pull the latest secrets file. It is useful to incorporate this command into existing framework toolchains, for example make it a target before running the development server.
+
+## push
+
+NAME
+
+wukong dev config push -  Allow to view the current secrets file from Bunker and make the necessary changes. 
+
+SYNOPSIS
+
+wukong dev config push
+
+DESCRIPTION
+
+This command pulls the latest development secrets file from Bunker, compares it with the local version. If there are any changes have been made, it will show the diff between local and remote version. Then upon user’s confirmation, overwrite the changes in the remote with the local version.
+
+NOTES: 
+
+If the Wukong CLI is detecting multiple secrets eligible for editing, it will display a selection prompt for users to choose before editing the secret.
+
+OUTPUTS
+
+```
+/path/to/elixir/project
+$ wukong dev config push
+Finding config with annotation.....
+There are (3) config files found !
+Comparing local vs remote ....
+
+Which one do you like to push the changes ?
+  Config file                       Secrets Location
+> config/dev.secrets.exs            vault:secret/path/to/secret#secret_key
+  apps/api/config/dev.secrets.exs   vault:secret/path/to/secret#secret_key
+
+File config/dev.exs has been selected. Calculating diff.....
+
++ add_some_line
+- remove_some_line
+
+Confirm this change & push ? (Y/n) n
+```
+
+## diff
+
+NAME
+
+wukong dev config diff -  View diff between the local config secrets and the remote secrets.
+
+SYNOPSIS
+
+wukong dev config diff
+
+DESCRIPTION
+
+This command pulls the latest development secrets file from Bunker, compares it with the local version. If there are any changes have been made, it will show the diff between local and remote version.
+
+OUTPUTS
+
+```
+/path/to/elixir/project
+$ wukong dev config diff
+Finding config with annotation.....
+There are (3) config files found !
+Comparing local vs remote ....
+
+diff --git a/config/dev.exs b/config/dev.exs
+index 2702607..f4ce258 100644
+--- a/config/dev.exs
++++ b/config/dev.exs
+@@ -63,3 +63,10 @@ config :phoenix, :stacktrace_depth, 20
+
+ # Initialize plugs at runtime for faster development compilation
+ config :phoenix, :plug_init_mode, :runtime
++
++# wukong.mindvalley.dev/config-secrets-location: vault:secret/wukong-cli/development/asdfsa#test33
++if File.exists?("dev.secrets.exs") do
++  import_config("dev.secrets.exs")
++end
++
++
+
+diff --git a/config/dev1.exs b/config/dev1.exs
+index 2702607..f4ce258 100644
+--- a/config/dev1.exs
++++ b/config/dev1.exs
+@@ -63,3 +63,10 @@ config :phoenix, :stacktrace_depth, 20
+
+ # Initialize plugs at runtime for faster development compilation
+ config :phoenix, :plug_init_mode, :runtime
++
++# wukong.mindvalley.dev/config-secrets-location: vault:secret/wukong-cli/development/asdfsa#test33
++if File.exists?("dev.secrets.exs") do
++  import_config("dev.secrets.exs")
++end
++
++
 ```
 
 # pipeline
