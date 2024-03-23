@@ -500,3 +500,25 @@ Rolling back the deployment to the previous deployed artifact. This command will
                       # against. It can only be either green or blue. 
                       # Default is green 
 ```
+
+## status
+
+**NAME**
+
+wukong deployment status - Get the status of the latest deployment.
+
+**SYNOPSIS**
+
+wukong deployment status
+
+**DESCRIPTION**
+
+Showing the performance data from available sources. Additionally, it will generate some magic links, whenever possible, so developers can quickly jump to the latest performance data on various external platforms. 
+
+**FLAGS**
+
+```
+--version             # (optional) The version that the deployment will perform
+                      # against. It can only be either green or blue. 
+                      # Default is green 
+```
